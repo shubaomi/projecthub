@@ -17,7 +17,7 @@ export const en = {
   'sidebar.openNavigation': 'Open navigation',
 
   // SearchHeader
-  'search.placeholder': 'Search projects, tags, or frameworks...',
+  'search.placeholder': 'Search projects, tags, paths, or current branches',
   'search.scan': 'Scan Now',
   'search.scanning': 'Scanning...',
   'search.clear': 'Clear search',

@@ -17,7 +17,7 @@ export const zh = {
   'sidebar.openNavigation': '打开导航',
 
   // SearchHeader
-  'search.placeholder': '搜索项目、标签或框架...',
+  'search.placeholder': '搜索项目、标签、路径或当前分支',
   'search.scan': '立即扫描',
   'search.scanning': '扫描中...',
   'search.clear': '清除搜索',

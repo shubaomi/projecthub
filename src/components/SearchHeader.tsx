@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Search, RefreshCw, X, Menu } from 'lucide-react'
 import { useI18n } from '../i18n'
 import { LanguageSwitcher } from './LanguageSwitcher'
@@ -28,6 +28,7 @@ function formatScanTime(isoString: string, t: (key: string, params?: Record<stri
 export function SearchHeader({ searchQuery, onSearchChange, onScan, scanning, lastScanTime, projectCount, scanResult, onMenuClick }: SearchHeaderProps) {
   const { t } = useI18n()
   const [, setTick] = useState(0)
+  const inputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
     if (!lastScanTime) return
@@ -52,6 +53,8 @@ export function SearchHeader({ searchQuery, onSearchChange, onScan, scanning, la
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-500" size={18} />
           <input
             type="text"
+            ref={inputRef}
+            aria-label={t('search.placeholder')}
             placeholder={t('search.placeholder')}
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
@@ -62,7 +65,10 @@ export function SearchHeader({ searchQuery, onSearchChange, onScan, scanning, la
               type="button"
               title={t('search.clear')}
               aria-label={t('search.clear')}
-              onClick={() => onSearchChange('')}
+              onClick={() => {
+                onSearchChange('')
+                inputRef.current?.focus()
+              }}
               className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1 text-stone-500 hover:bg-stone-800 hover:text-stone-200 transition-colors"
             >
               <X size={14} />

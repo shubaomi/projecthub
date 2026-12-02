@@ -10,6 +10,7 @@ import { MainContent } from './components/MainContent'
 import { I18nProvider } from './i18n'
 import type { ProjectDetail, TypeGroup, CategoryDefinition, IdeInfo } from './types'
 import { isProjectUncategorized, UNCATEGORIZED_FILTER } from './utils/projectCategories'
+import { matchesProjectSearch } from './utils/projectSearch'
 
 export default function App() {
   const { projects, loading, scanning, error, lastScanResult, scan, updateCategories } = useProjects()
@@ -34,12 +35,7 @@ export default function App() {
   const filteredProjects = useMemo(() => {
     let result = projects
     if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase()
-      result = result.filter(
-        (p) => p.name.toLowerCase().includes(q) ||
-          p.tags.some((t) => t.toLowerCase().includes(q)) ||
-          p.path.toLowerCase().includes(q)
-      )
+      result = result.filter((project) => matchesProjectSearch(project, searchQuery))
     }
     if (activeCategory !== 'All') {
       const validCategoryIds = new Set(config?.customCategories.map((category) => category.id) || [])
